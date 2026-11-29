@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build-apk:
-    runs-on: macos-26
+    runs-on: macos-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
