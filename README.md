@@ -6,7 +6,7 @@ Aplicación multiplataforma (**Web, Windows, Android e iOS/iPadOS**) basada en e
 
 Haz clic en cualquiera de los enlaces para iniciar la descarga directa del paquete compilado más reciente desde GitHub Releases (compilado y actualizado automáticamente por GitHub Actions en cada cambio publicado en `main`):
 
-- **Android (.apk · v2.1.0):** [Descargar ThermaBio-Android.apk](https://github.com/eslaking289/serpentin-biorreactor/releases/download/android-latest/ThermaBio-Android.apk)
+- **Android (.apk · v2.1.1):** [Descargar ThermaBio-Android.apk](https://github.com/eslaking289/serpentin-biorreactor/releases/download/android-latest/ThermaBio-Android.apk)
 - **Windows x64 (.exe · v2.1.0):** [Descargar ThermaBio-Windows-x64.exe](https://github.com/eslaking289/serpentin-biorreactor/releases/download/windows-latest/ThermaBio-Windows-x64.exe)
 - **Todas las versiones y artefactos CI (incluyendo iOS):** [Ver GitHub Releases](https://github.com/eslaking289/serpentin-biorreactor/releases) · [Ver compilaciones en GitHub Actions](https://github.com/eslaking289/serpentin-biorreactor/actions)
 
