@@ -65,6 +65,19 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+      - name: Publish rolling APK release for automatic README download
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ThermaBio Android (Última compilación)
+          tag_name: android-latest
+          make_latest: false
+          files: android/app/build/outputs/apk/debug/ThermaBio-Android.apk
+          body: |
+            Última compilación automática del APK nativo de ThermaBio para Android (v2.1.0, interfaz v12 sin conexión y exportación PDF).
+
+            Esta compilación está firmada con la clave de depuración automática para instalación directa; no está preparada para Google Play.
+
       - name: Publish downloadable APK release
         if: startsWith(github.ref, 'refs/tags/apk-v')
         uses: softprops/action-gh-release@v2

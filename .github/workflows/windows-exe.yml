@@ -3,10 +3,14 @@ name: Build ThermaBio Windows EXE
 on:
   push:
     branches: [main]
+    tags: ['win-v*']
     paths:
       - 'windows/**'
       - '.github/workflows/windows-exe.yml'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-windows:
@@ -30,10 +34,36 @@ jobs:
           -p:EnableCompressionInSingleFile=true
           -o windows/dist
 
+      - name: Name installable Windows EXE
+        shell: pwsh
+        run: Copy-Item windows/dist/ThermaBio.exe windows/dist/ThermaBio-Windows-x64.exe -Force
+
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
         with:
           name: ThermaBio-Windows-x64
-          path: windows/dist/
+          path: windows/dist/ThermaBio-Windows-x64.exe
           if-no-files-found: error
           retention-days: 90
+
+      - name: Publish rolling EXE release for automatic README download
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ThermaBio Windows (Última compilación)
+          tag_name: windows-latest
+          make_latest: false
+          files: windows/dist/ThermaBio-Windows-x64.exe
+          body: |
+            Ejecutable portátil autocontenido de ThermaBio para Windows 10/11 x64 (v2.1.0, interfaz v12 sin conexión y exportación PDF).
+
+      - name: Publish tagged Windows EXE release
+        if: startsWith(github.ref, 'refs/tags/win-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ThermaBio Windows ${{ github.ref_name }}
+          tag_name: ${{ github.ref_name }}
+          generate_release_notes: true
+          files: windows/dist/ThermaBio-Windows-x64.exe
+          body: |
+            Ejecutable nativo de ThermaBio para Windows 10/11 x64. Funciona sin conexión.
