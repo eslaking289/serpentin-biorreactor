@@ -14,7 +14,7 @@ El enlace de Android apunta a la última APK publicada. Cuando cambia la app o s
 
 1. Descarga el APK desde el enlace anterior en el teléfono o tablet.
 2. Abre el archivo y permite la instalación desde esa fuente si Android lo solicita.
-3. Si Android indica que no puede actualizar la app por una firma incompatible, desinstala la versión anterior y vuelve a instalar. Android borra los datos locales de la app al desinstalarla.
+3. Para pasar de la versión antigua 2.1.0 a esta 2.1.1, desinstala primero la app anterior y después instala el APK nuevo. Esta compilación tiene otra firma de depuración; Android borra los datos locales al desinstalar.
 
 La aplicación necesita Android 6.0 o posterior (API 23+) y no necesita conexión a internet. El paquete de GitHub es una compilación de depuración para instalación directa; no está firmado para Google Play.
 
