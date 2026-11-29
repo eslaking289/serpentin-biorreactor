@@ -12,23 +12,26 @@ import android.os.Bundle;
 import android.print.PrintAttributes;
 import android.print.PrintManager;
 import android.util.Base64;
+import android.util.Log;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.Locale;
 
 /** Runs the self-contained v12 bioreactor app natively on Android phones and tablets. */
 public final class MainActivity extends Activity {
+    private static final String TAG = "ThermaBio";
     private static final String APP_PAGE = "file:///android_asset/biorreactor-v12.html";
     private static final int DARK_BG = Color.rgb(5, 20, 13);
     private static final int LIGHT_BG = Color.rgb(230, 245, 236);
@@ -96,13 +99,41 @@ public final class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
 
         webView.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
-        webView.setWebChromeClient(new WebChromeClient());
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage message) {
+                if (message.messageLevel() == ConsoleMessage.MessageLevel.ERROR) {
+                    Log.e(TAG, "WEBVIEW_JS_ERROR: " + message.message()
+                            + " (" + message.sourceId() + ":" + message.lineNumber() + ")");
+                }
+                return true;
+            }
+        });
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView view, String url) {
                 if (!APP_PAGE.equals(url)) return;
                 pageReady = true;
                 pushSafeInsetsToWeb();
+                view.evaluateJavascript(
+                        "document.readyState === 'complete' && "
+                                + "!!document.querySelector('.app') && "
+                                + "!!window.BiorreactorApp",
+                        result -> {
+                            if ("true".equals(result)) {
+                                Log.i(TAG, "WEBVIEW_READY");
+                            } else {
+                                Log.e(TAG, "WEBVIEW_CONTENT_NOT_READY: " + result);
+                            }
+                        });
+            }
+
+            @Override
+            public void onReceivedError(
+                    WebView view, WebResourceRequest request, WebResourceError error) {
+                if (request.isForMainFrame()) {
+                    Log.e(TAG, "MAIN_FRAME_LOAD_ERROR: " + error.getDescription());
+                }
             }
 
             @Override
