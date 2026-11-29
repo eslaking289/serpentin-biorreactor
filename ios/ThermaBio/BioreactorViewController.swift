@@ -128,7 +128,7 @@ final class BioreactorViewController: UIViewController, WKNavigationDelegate, WK
         info.jobName = "Biorreactor con serpentín helicoidal"
         controller.printInfo = info
         controller.printFormatter = webView.viewPrintFormatter()
-        controller.present(animated: true, completionHandler: nil)
+        controller.present(animated: true, completion: nil)
     }
 
     private func presentPdfShareSheet(data: Data, filename: String) {
@@ -144,7 +144,7 @@ final class BioreactorViewController: UIViewController, WKNavigationDelegate, WK
             popover.sourceView = view
             popover.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.minY + 60, width: 1, height: 1)
         }
-        present(activity, animated: true, completionHandler: nil)
+        present(activity, animated: true, completion: nil)
     }
 
     deinit {
