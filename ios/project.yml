@@ -1,0 +1,27 @@
+name: ThermaBio
+options:
+  bundleIdPrefix: com.thermabio
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  ThermaBio:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: ThermaBio
+        excludes:
+          - Assets/biorreactor-v12.html
+    resources:
+      - path: ThermaBio/Assets/biorreactor-v12.html
+        buildPhase: resources
+      - path: ThermaBio/Assets.xcassets
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.thermabio.app
+        INFOPLIST_FILE: ThermaBio/Info.plist
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "2.1.0"
+        CURRENT_PROJECT_VERSION: "38"

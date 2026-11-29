@@ -1,0 +1,36 @@
+name: Build ThermaBio iOS App
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-build.yml'
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build unsigned iOS application bundle
+        run: >
+          xcodebuild
+          -project ios/ThermaBio.xcodeproj
+          -scheme ThermaBio
+          -configuration Release
+          -sdk iphoneos
+          CODE_SIGNING_ALLOWED=NO
+          CODE_SIGNING_REQUIRED=NO
+          CONFIGURATION_BUILD_DIR=build/ios
+          build
+
+      - name: Upload iOS app bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ThermaBio-iOS-Unsigned
+          path: ios/build/ios/ThermaBio.app
+          if-no-files-found: error
+          retention-days: 90
