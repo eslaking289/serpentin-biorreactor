@@ -61,8 +61,6 @@ public final class MainActivity extends Activity {
                     View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
         }
 
-        applySystemBarTheme(false);
-
         webView = new WebView(this);
         webView.setBackgroundColor(DARK_BG);
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -119,6 +117,9 @@ public final class MainActivity extends Activity {
         });
 
         setContentView(webView);
+        // Some Android 16 vendor builds return a null decor view until the activity
+        // content is attached. Resolve the insets controller only after setContentView.
+        applySystemBarTheme(false);
         webView.requestApplyInsets();
         webView.loadUrl(APP_PAGE);
     }

@@ -36,6 +36,19 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Prepare stable APK signing key
+        env:
+          THERMABIO_DEBUG_SIGNING_BUNDLE: ${{ secrets.THERMABIO_DEBUG_SIGNING_BUNDLE }}
+        run: |
+          if [ -n "$THERMABIO_DEBUG_SIGNING_BUNDLE" ]; then
+            printf '%s' "$THERMABIO_DEBUG_SIGNING_BUNDLE" | base64 --decode > "$RUNNER_TEMP/thermabio-signing.zip"
+            mkdir -p "$RUNNER_TEMP/thermabio-signing"
+            unzip -q "$RUNNER_TEMP/thermabio-signing.zip" -d "$RUNNER_TEMP/thermabio-signing"
+            echo "THERMABIO_SIGNING_PROPERTIES_PATH=$RUNNER_TEMP/thermabio-signing/signing.properties" >> "$GITHUB_ENV"
+            echo "Using the repository's stable Android signing key."
+          else
+            echo "Stable Android signing bundle is not configured; using this runner's debug key."
+          fi
       - name: Build offline native application
         run: gradle -p android :app:assembleDebug --no-daemon
 
@@ -63,7 +76,7 @@ jobs:
           make_latest: false
           files: android/app/build/outputs/apk/debug/ThermaBio-Android.apk
           body: |
-            Última compilación automática del APK nativo de ThermaBio para Android (v2.1.0, interfaz v12 sin conexión y exportación PDF).
+            Última compilación automática del APK nativo de ThermaBio para Android (v2.1.1, interfaz v12 sin conexión y exportación PDF).
 
             Esta compilación está firmada con la clave de depuración automática para instalación directa; no está preparada para Google Play.
 
