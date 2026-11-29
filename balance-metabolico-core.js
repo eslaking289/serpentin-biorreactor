@@ -38,6 +38,9 @@
   function solve(target, values) {
     const definition = definitions[target];
     if (!definition) throw new RangeError('Selecciona qué variable quieres calcular.');
+    if (!values || typeof values !== 'object' || Array.isArray(values)) {
+      throw new TypeError('Proporciona un objeto con los valores conocidos.');
+    }
     for (const [key, label] of Object.entries({ qMet: 'Calor metabólico', volume: 'Volumen de caldo', agitation: 'Potencia de agitación', qTotal: 'Carga térmica' })) {
       if (Object.prototype.hasOwnProperty.call(values, key)) finite(values[key], label);
     }

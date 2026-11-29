@@ -60,6 +60,7 @@ close(lmtd(12, 12.000000001), 12.0000000005, 'LMTD casi igual', 1e-10);
 close(lmtd(1e-300, 1e300), 1e300 / (Math.log(1e300) - Math.log(1e-300)), 'LMTD amplio rango', 1e-10);
 assert.throws(() => lmtd(0, 12), RangeError);
 assert.throws(() => lmtd(12, -1), RangeError);
+assert.throws(() => solve('qTotal', null), /objeto con los valores conocidos/);
 
 // Correlaciones y clasificación exactamente en sus fronteras.
 const mu = defaults.mu / 1000;
@@ -91,6 +92,7 @@ assert.ok(Number.isNaN(darcy(-1)));
 
 // Casos físicos inválidos y decimal admitido.
 for (const [name, change] of [
+  ['pared nula', { wallT: 0 }],
   ['Di nulo', { wallT: 12.5 }],
   ['paso menor que Do', { pitch: 24 }],
   ['hélice demasiado pequeña', { tankD: 0.12, clearance: 50 }],

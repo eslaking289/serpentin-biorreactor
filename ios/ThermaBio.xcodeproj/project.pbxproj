@@ -222,7 +222,7 @@
 
 /* Begin XCConfigurationList section */
 		E10000010000000000000001 /* Build configuration list for PBXProject "ThermaBio" */ = {
-			isa = PBXConfigurationList;
+			isa = XCConfigurationList;
 			buildConfigurations = (
 				G10000010000000000000001 /* Debug */,
 				G10000010000000000000002 /* Release */,
@@ -231,7 +231,7 @@
 			defaultConfigurationName = Release;
 		};
 		E10000010000000000000002 /* Build configuration list for PBXNativeTarget "ThermaBio" */ = {
-			isa = PBXConfigurationList;
+			isa = XCConfigurationList;
 			buildConfigurations = (
 				G20000010000000000000001 /* Debug */,
 				G20000010000000000000002 /* Release */,

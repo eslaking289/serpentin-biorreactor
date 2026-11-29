@@ -17,6 +17,19 @@
     if (nonnegative ? v < 0 : v <= 0) throw new RangeError(`${key} debe ser ${nonnegative ? 'no negativo' : 'mayor que cero'}.`);
     return v;
   };
+  function assertFiniteResult(value, path) {
+    if (typeof value === 'number') {
+      if (!Number.isFinite(value)) throw new RangeError(`El resultado de ${path} no es finito; revisa los valores y sus unidades.`);
+      return;
+    }
+    if (Array.isArray(value)) {
+      value.forEach((item, index) => assertFiniteResult(item, `${path}[${index}]`));
+      return;
+    }
+    if (value && typeof value === 'object') {
+      for (const [key, item] of Object.entries(value)) assertFiniteResult(item, `${path}.${key}`);
+    }
+  }
 
   function analyzeProcess(input) {
     if (!input || typeof input !== 'object' || Array.isArray(input)) throw new TypeError('Proporciona los parámetros del proceso.');
@@ -26,9 +39,10 @@
     const kineticKeys = ['muMaxPerH', 'substrateGPerL', 'ksGPerL', 'biomassGPerL', 'yieldXPerS'];
     const kineticSupplied = kineticKeys.some(k => x[k] != null && x[k] !== '');
     const oxygenLimitKeys = ['ko2MolPerL', 'cLMolPerL'];
-    const oxygenLimitSupplied = x.ko2MolPerL != null && x.ko2MolPerL !== '';
+    const oxygenLimitAttempted = x.ko2MolPerL != null && x.ko2MolPerL !== '';
+    const oxygenLimitSupplied = oxygenLimitKeys.every(k => x[k] != null && x[k] !== '');
     const kineticsMissing = kineticKeys.filter(k => x[k] == null || x[k] === '');
-    if (oxygenLimitSupplied) kineticsMissing.push(...oxygenLimitKeys.filter(k => x[k] == null || x[k] === ''));
+    if (oxygenLimitAttempted) kineticsMissing.push(...oxygenLimitKeys.filter(k => x[k] == null || x[k] === ''));
     if (kineticSupplied && kineticsMissing.length === 0) {
       const muMax = positive(x.muMaxPerH, 'μmax');
       const substrate = optional(x.substrateGPerL, 'S', true);
@@ -48,7 +62,7 @@
         biomassRateGPerLH: (mu - death) * biomass, oxygenLimitationFactor: oxygenFactor,
         oxygenLimited: oxygenLimitSupplied, doublingTimeH: mu > 0 ? Math.LN2 / mu : null,
         model: 'Tasa batch inicial a volumen constante; fed-batch y continuo requieren balances propios.' };
-    } else if (kineticSupplied || oxygenLimitSupplied) {
+    } else if (kineticSupplied || oxygenLimitAttempted) {
       out.kinetics = { missing: kineticsMissing.length ? kineticsMissing : kineticKeys };
     }
 
@@ -60,6 +74,7 @@
       if (x.kLaPerH != null) {
         const kLa = optional(x.kLaPerH, 'kLa', true);
         const cStar = positive(x.cStarMolPerL, 'C*');
+        if (x.cLMolPerL == null || x.cLMolPerL === '') throw new RangeError('CL debe indicarse para calcular OTR.');
         const cL = optional(x.cLMolPerL, 'CL', true);
         if (cL > cStar) throw new RangeError('CL no puede superar C* en el modelo de transferencia indicado.');
         OTR = kLa * (cStar - cL); // mol/(L·h)
@@ -77,6 +92,7 @@
     if (heatMethod === 'oxygen') {
       const y = positive(x.heatKJPerMolO2, 'YQ/O2');
       const qO2 = optional(x.qO2MolPerGXH, 'qO2', true);
+      if (qO2 == null) throw new RangeError('qO2 debe indicarse para calcular el calor por consumo de oxígeno.');
       const biomass = positive(x.biomassGPerL, 'X');
       const our = out.oxygen?.OURMolPerLH ?? (qO2 * biomass);
       metabolicKW = y * our * volume * 1000 / 3600; // L × m³ conversion: 1000 L/m³
@@ -165,6 +181,9 @@
       if (!value || !['manual', 'experimental', 'literature', 'estimated'].includes(value.status))
         throw new RangeError(`Indica el origen trazable de ${key} (manual, experimental, literature o estimated).`);
       if (value.status === 'literature' && !value.reference) throw new RangeError(`Falta la referencia bibliográfica de ${key}.`);
+    }
+    for (const [key, value] of Object.entries(out)) {
+      if (key !== 'provenance') assertFiniteResult(value, key);
     }
     return out;
   }
