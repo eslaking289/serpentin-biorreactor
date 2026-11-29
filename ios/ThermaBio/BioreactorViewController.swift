@@ -128,7 +128,7 @@ final class BioreactorViewController: UIViewController, WKNavigationDelegate, WK
         info.jobName = "Biorreactor con serpentín helicoidal"
         controller.printInfo = info
         controller.printFormatter = webView.viewPrintFormatter()
-        controller.present(animated: true, completion: nil)
+        controller.present(animated: true, completionHandler: nil)
     }
 
     private func presentPdfShareSheet(data: Data, filename: String) {
