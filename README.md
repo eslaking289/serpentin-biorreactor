@@ -1,65 +1,91 @@
 # Biorreactor con serpentín helicoidal
 
-Aplicación multiplataforma (**Web, Windows, Android e iOS/iPadOS**) basada en el modelo interactivo 3D **v12** (`public/assets/aistudio/BiorreactorSerpentinHelicoidal_v12_ca4cfa09.html`). Funciona 100 % sin conexión, se adapta automáticamente al tamaño de pantalla y orientación de cada dispositivo e incluye exportación directa a **PDF con imagen copia del biorreactor en su estado final**.
+Aplicación para estimar el diseño térmico e hidráulico de un serpentín helicoidal y explorar un modelo 3D interactivo de un biorreactor. La interfaz funciona sin conexión en Android, Windows, iOS/iPadOS y navegador.
 
-## Descarga automática (APK y EXE)
+## Descargar
 
-Haz clic en cualquiera de los enlaces para iniciar la descarga directa del paquete compilado más reciente desde GitHub Releases (compilado y actualizado automáticamente por GitHub Actions en cada cambio publicado en `main`):
+- **Android (APK, versión 2.1.1):** [Descargar desde GitHub Releases](https://github.com/eslaking289/serpentin-biorreactor/releases/download/android-latest/ThermaBio-Android.apk)
+- **Windows x64:** [Descargar desde GitHub Releases](https://github.com/eslaking289/serpentin-biorreactor/releases/download/windows-latest/ThermaBio-Windows-x64.exe)
+- **Historial de versiones y artefactos:** [Releases](https://github.com/eslaking289/serpentin-biorreactor/releases) · [GitHub Actions](https://github.com/eslaking289/serpentin-biorreactor/actions)
 
-- **Android (.apk · v2.1.1):** [Descargar ThermaBio-Android.apk](https://github.com/eslaking289/serpentin-biorreactor/releases/download/android-latest/ThermaBio-Android.apk)
-- **Windows x64 (.exe · v2.1.0):** [Descargar ThermaBio-Windows-x64.exe](https://github.com/eslaking289/serpentin-biorreactor/releases/download/windows-latest/ThermaBio-Windows-x64.exe)
-- **Todas las versiones y artefactos CI (incluyendo iOS):** [Ver GitHub Releases](https://github.com/eslaking289/serpentin-biorreactor/releases) · [Ver compilaciones en GitHub Actions](https://github.com/eslaking289/serpentin-biorreactor/actions)
+El enlace de Android apunta a la última APK publicada. Cuando cambia la app o su workflow, GitHub compila el paquete, lo abre en un emulador Android 16 y solo lo publica si carga correctamente la interfaz.
 
-> Si acabas de subir cambios al repositorio, espera ~1–3 minutos a que terminen los workflows **Build ThermaBio Android APK** y **Build ThermaBio Windows EXE** para que la nueva compilación quede publicada en los enlaces directos.
+## Instalar en Android
 
-## Instalar
+1. Descarga el APK desde el enlace anterior en el teléfono o tablet.
+2. Abre el archivo y permite la instalación desde esa fuente si Android lo solicita.
+3. Si Android indica que no puede actualizar la app por una firma incompatible, desinstala la versión anterior y vuelve a instalar. Android borra los datos locales de la app al desinstalarla.
 
-### Android (`.apk`)
-1. Pulsa **Descargar ThermaBio-Android.apk** desde tu teléfono o tablet Android.
-2. Abre el archivo descargado y autoriza la instalación desde fuentes desconocidas si el sistema lo solicita.
+La aplicación necesita Android 6.0 o posterior (API 23+) y no necesita conexión a internet. El paquete de GitHub es una compilación de depuración para instalación directa; no está firmado para Google Play.
 
-### Windows (`.exe`)
-1. Haz clic en **Descargar ThermaBio-Windows-x64.exe** en tu PC con Windows 10 u 11 (64 bits).
-2. Ejecuta `ThermaBio-Windows-x64.exe` directamente (archivo autocontenido; si Windows SmartScreen muestra aviso de editor desconocido, elige **Más información → Ejecutar de todas formas**).
+## Funciones
 
-## Arquitectura y sincronización
+- Calcula geometría, transferencia de calor, caudal y pérdidas de presión del serpentín.
+- Muestra el biorreactor en 3D y permite cambiar sus parámetros y componentes.
+- Incluye balances biológicos y de energía con validación de entradas y unidades.
+- Guarda o comparte el informe en PDF desde los controles nativos de cada plataforma.
 
-- **Web / núcleo compartido:** `public/index.html` (sincronizado desde el HTML v12 mediante `lib/adapt-v12.js`, `lib/pdf-report.js` y `scripts/sync-platforms.js`).
-- **Android (`android/`):** `MainActivity.java` carga `android/app/src/main/assets/biorreactor-v12.html` sin conexión en `WebView`, inyecta márgenes seguros (`safe-area`), sincroniza tema/impresión y guarda el PDF con el selector nativo del sistema (`ACTION_CREATE_DOCUMENT`).
-- **Windows (`windows/`):** app WPF + WebView2 (`MainWindow.xaml.cs`) con `windows/Assets/biorreactor-v12.html`, soporte DPI Per-Monitor V2, pantalla completa (`F11`) y guardado nativo de PDF (`SaveFileDialog`).
-- **iOS / iPadOS (`ios/`):** `BioreactorViewController.swift` con `WKWebView`, `ios/ThermaBio/Assets/biorreactor-v12.html` y hoja nativa para compartir/guardar PDF (`UIActivityViewController`).
+Los resultados son estimaciones de ingeniería. Verifica supuestos, propiedades, unidades y aplicabilidad de correlaciones antes de usar los cálculos para dimensionar equipo real.
 
-Para resincronizar todas las plataformas tras editar la fuente:
+## Desarrollo
+
+### Requisitos
+
+- Node.js 18 o posterior para pruebas, sincronización y servidor web.
+- JDK 17, Android SDK Platform 35 y Gradle 8.9 para Android.
+- .NET 8 SDK para Windows.
+- macOS y Xcode para compilar iOS/iPadOS.
+
+Instala dependencias de Node y ejecuta las verificaciones:
+
+```bash
+npm ci
+npm test
+npm run lint
+```
+
+Al editar el HTML principal, sincroniza las copias utilizadas por las plataformas y ejecuta las pruebas:
 
 ```bash
 npm run sync
 npm test
 ```
 
-## Compilar localmente
+### Compilar Android
 
-### Android (`.apk`)
-Requisitos: JDK 17, Android SDK 35 y Gradle 8.9.
+Desde la raíz del repositorio, con Gradle 8.9 instalado:
 
-```powershell
-cd android
-gradle --no-daemon assembleDebug
+```bash
+gradle -p android :app:assembleDebug --no-daemon
 ```
 
-El APK se genera en `android/app/build/outputs/apk/debug/app-debug.apk`.
+APK de depuración: `android/app/build/outputs/apk/debug/app-debug.apk`.
 
-### Windows (`.exe`)
-Requisitos: `.NET 8 SDK` (`net8.0-windows`) y runtime Microsoft Edge WebView2.
+El workflow de Android compila el APK y prueba el arranque de la actividad y la carga del HTML local en un emulador Android 16 antes de publicar la descarga `android-latest`.
+
+### Compilar Windows
 
 ```powershell
 dotnet publish windows/ThermaBio.Windows.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o windows/dist
 ```
 
-El ejecutable se genera en `windows/dist/ThermaBio.exe`.
-
-### iOS / iPadOS (`.app`)
-Requisitos: macOS con Xcode.
+### Compilar iOS/iPadOS
 
 ```bash
 xcodebuild -project ios/ThermaBio.xcodeproj -scheme ThermaBio -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CONFIGURATION_BUILD_DIR=build/ios build
 ```
+
+### Estructura principal
+
+- `public/assets/aistudio/`: HTML fuente de la interfaz interactiva.
+- `public/`: versión web y núcleo térmico compartido.
+- `bioprocess-core.js`, `balance-metabolico-core.js`: cálculos biológicos y balances.
+- `android/`: actividad Android, HTML empaquetado y workflow de APK.
+- `windows/`: aplicación WPF y vista WebView2.
+- `ios/`: aplicación Swift con WKWebView.
+- `scripts/sync-platforms.js`: adapta y sincroniza el HTML fuente en las plataformas.
+- `test/`: pruebas de cálculo, integración y consistencia entre plataformas.
+
+## Ayuda y errores
+
+Si la aplicación se cierra o no abre, indica en un issue el modelo del dispositivo, la versión de Android y la versión de la APK. Para verificar la descarga, compara la versión con la que aparece en [GitHub Releases](https://github.com/eslaking289/serpentin-biorreactor/releases/tag/android-latest); los builds y sus registros están en [GitHub Actions](https://github.com/eslaking289/serpentin-biorreactor/actions).
