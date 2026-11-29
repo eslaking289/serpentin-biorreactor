@@ -79,10 +79,10 @@
     if (!(v.tBroth > v.tOut && v.tBroth > v.tIn)) errors.push('La temperatura del caldo debe ser mayor que la entrada y la salida del refrigerante.');
     if (!(v.tOut > v.tIn)) errors.push('La salida del refrigerante debe ser mayor que su entrada.');
 
-    for (const key of ['cp', 'rho', 'mu', 'kf', 'hBroth', 'wallK', 'tubeD', 'tankD', 'pitch']) {
+    for (const key of ['cp', 'rho', 'mu', 'kf', 'hBroth', 'wallK', 'wallT', 'tubeD', 'tankD', 'pitch']) {
       if (v[key] <= 0) errors.push(`El parámetro ${INPUT_LABELS[key]} debe ser mayor que cero.`);
     }
-    for (const key of ['coolantFlow', 'fouling', 'clearance', 'wallT']) {
+    for (const key of ['coolantFlow', 'fouling', 'clearance']) {
       if (v[key] < 0) errors.push(`El parámetro ${INPUT_LABELS[key]} no puede ser negativo.`);
     }
 

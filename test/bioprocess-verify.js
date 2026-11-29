@@ -28,6 +28,13 @@ assert.throws(() => analyzeProcess({ volumeM3: 1, heatMethod: 'manual',
   provenance: { muMaxPerH: { status: 'literature' } } }), /referencia bibliográfica/);
 assert.throws(() => analyzeProcess({ volumeM3: 1, heatMethod: 'oxygen',
   qO2MolPerGXH: 1, biomassGPerL: 1 }), /YQ\/O2/);
+assert.throws(() => analyzeProcess({ volumeM3: 1, heatMethod: 'oxygen',
+  heatKJPerMolO2: 460, biomassGPerL: 5 }), /qO2 debe indicarse/);
+assert.throws(() => analyzeProcess({ volumeM3: 1, kLaPerH: 10, biomassGPerL: 5,
+  cStarMolPerL: 0.00025 }), /CL debe indicarse/);
+assert.ok(analyzeProcess({ volumeM3: 1, ko2MolPerL: 0.0001 }).kinetics.missing.includes('cLMolPerL'));
+assert.throws(() => analyzeProcess({ volumeM3: 1, manualMetabolicKW: Number.MAX_VALUE,
+  otherHeatKW: Number.MAX_VALUE }), /resultado de heat.totalGeneratedKW no es finito/);
 assert.deepEqual(analyzeProcess({ volumeM3: 1, muMaxPerH: 0.3 }).kinetics.missing,
   ['substrateGPerL', 'ksGPerL', 'biomassGPerL', 'yieldXPerS']);
 
