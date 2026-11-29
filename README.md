@@ -8,8 +8,6 @@ Aplicación para estimar el diseño térmico e hidráulico de un serpentín heli
 - **Windows x64:** [Descargar desde GitHub Releases](https://github.com/eslaking289/serpentin-biorreactor/releases/download/windows-latest/ThermaBio-Windows-x64.exe)
 - **Historial de versiones y artefactos:** [Releases](https://github.com/eslaking289/serpentin-biorreactor/releases) · [GitHub Actions](https://github.com/eslaking289/serpentin-biorreactor/actions)
 
-El enlace de Android apunta a la última APK publicada. Cuando cambia la app o su workflow, GitHub compila el paquete, lo abre en un emulador Android 16 y solo lo publica si carga correctamente la interfaz.
-
 ## Instalar en Android
 
 1. Descarga el APK desde el enlace anterior en el teléfono o tablet.
