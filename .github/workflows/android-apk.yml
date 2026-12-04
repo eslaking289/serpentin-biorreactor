@@ -36,19 +36,6 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Prepare stable APK signing key
-        env:
-          THERMABIO_DEBUG_SIGNING_BUNDLE: ${{ secrets.THERMABIO_DEBUG_SIGNING_BUNDLE }}
-        run: |
-          if [ -n "$THERMABIO_DEBUG_SIGNING_BUNDLE" ]; then
-            printf '%s' "$THERMABIO_DEBUG_SIGNING_BUNDLE" | base64 --decode > "$RUNNER_TEMP/thermabio-signing.zip"
-            mkdir -p "$RUNNER_TEMP/thermabio-signing"
-            unzip -q "$RUNNER_TEMP/thermabio-signing.zip" -d "$RUNNER_TEMP/thermabio-signing"
-            echo "THERMABIO_SIGNING_PROPERTIES_PATH=$RUNNER_TEMP/thermabio-signing/signing.properties" >> "$GITHUB_ENV"
-            echo "Using the repository's stable Android signing key."
-          else
-            echo "Stable Android signing bundle is not configured; using this runner's debug key."
-          fi
       - name: Build offline native application
         run: gradle -p android :app:assembleDebug --no-daemon
 
@@ -106,7 +93,7 @@ jobs:
           body: |
             Última compilación automática del APK nativo de ThermaBio para Android (v2.2.0, interfaz SERPENTÍN-CALC sin conexión).
 
-            Esta compilación está firmada con la clave de depuración automática para instalación directa; no está preparada para Google Play.
+            Esta compilación usa la clave de depuración temporal del runner; no está preparada para Google Play. Para actualizar una instalación previa firmada con otra clave puede ser necesario desinstalar la versión anterior.
 
       - name: Publish downloadable APK release
         if: startsWith(github.ref, 'refs/tags/apk-v')
@@ -120,4 +107,4 @@ jobs:
           body: |
             APK Android nativa de ThermaBio. Funciona sin conexión y no solicita permiso de internet.
 
-            Esta compilación está firmada con la clave de depuración automática de Android para instalación directa; no está preparada para publicarse en Google Play.
+            Esta compilación usa la clave de depuración temporal del runner para instalación directa; no está preparada para publicarse en Google Play.
