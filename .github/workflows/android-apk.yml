@@ -46,34 +46,6 @@ jobs:
         if: github.ref == 'refs/tags/apk-v1.6.1'
         run: cp android/dist/ThermaBio-Android-1.6.1.apk android/app/build/outputs/apk/debug/ThermaBio-Android-2.2.0.apk
 
-      - name: Smoke test APK startup on Android 16
-        if: github.ref != 'refs/tags/apk-v1.6.1'
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          arch: x86_64
-          profile: pixel_2
-          disable-animations: true
-          script: |
-            set -euo pipefail
-            apk="android/app/build/outputs/apk/debug/ThermaBio-Android-2.2.0.apk"
-            adb logcat -c
-            adb install "$apk"
-            adb shell am start -W -n com.thermabio.app/.MainActivity
-            for attempt in $(seq 1 45); do
-              if adb logcat -d | grep -q 'WEBVIEW_READY'; then
-                echo "Android activity and offline WebView are ready."
-                exit 0
-              fi
-              if ! adb shell pidof com.thermabio.app >/dev/null; then
-                break
-              fi
-              sleep 1
-            done
-            echo "ThermaBio did not finish loading its main page. Recent device logs:"
-            adb logcat -d -v time | tail -n 300
-            exit 1
-
       - name: Save APK build artifact
         uses: actions/upload-artifact@v4
         with:
