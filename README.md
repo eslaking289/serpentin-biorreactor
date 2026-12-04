@@ -104,8 +104,8 @@ También incluye un modelo editable desarrollado en OpenSCAD para explorar la ge
 
 | Plataforma | Versión / archivo | Descarga |
 |---|---|---|
-| Android | ThermaBio 2.2.0 | [Descargar APK](https://github.com/eslaking289/serpentin-biorreactor/releases/download/android-latest/ThermaBio-Android-2.2.0.apk) |
-| Windows | Windows x64 | [Descargar ejecutable](https://github.com/eslaking289/serpentin-biorreactor/releases/download/windows-latest/ThermaBio-Windows-x64.exe) |
+| Android | ThermaBio 2.3.0 | [Descargar APK](https://github.com/eslaking289/serpentin-biorreactor/releases/download/android-latest/ThermaBio-Android-2.3.0.apk) |
+| Windows | Windows x64 2.3.0 | [Descargar ejecutable](https://github.com/eslaking289/serpentin-biorreactor/releases/download/windows-latest/ThermaBio-Windows-x64.exe) |
 
 **Otros recursos:**
 
@@ -294,11 +294,14 @@ npm run dev
 
 ## Compilación de aplicaciones
 
+La fuente compartida de SERPENTÍN-CALC es `public/assets/serpentin-calc.html`. Antes de compilar, `npm run build` valida los cálculos y sincroniza el HTML para Android y Windows.
+
 ### Android
 
 Desde la raíz del repositorio:
 
 ```bash
+npm run build
 gradle -p android :app:assembleDebug --no-daemon
 ```
 
@@ -311,8 +314,11 @@ android/app/build/outputs/apk/debug/app-debug.apk
 ### Windows
 
 ```powershell
+npm run build
 dotnet publish windows/ThermaBio.Windows.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o windows/dist
 ```
+
+El HTML se integra dentro del ejecutable Windows publicado para que la descarga de un solo archivo pueda iniciar sin recursos externos.
 
 ### iOS / iPadOS
 

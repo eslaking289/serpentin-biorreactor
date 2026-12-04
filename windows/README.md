@@ -10,8 +10,10 @@ Requisitos: `.NET 8 SDK` (`net8.0-windows`) y runtime Microsoft Edge WebView2 (i
 dotnet publish windows/ThermaBio.Windows.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o windows/dist
 ```
 
-Antes de compilar tras modificar la versión HTML fuente, ejecuta en la raíz:
+La fuente compartida de SERPENTÍN-CALC es `public/assets/serpentin-calc.html`. Antes de compilar después de cambiarla, sincroniza las copias de plataforma y ejecuta las verificaciones desde la raíz:
 
 ```bash
-node scripts/sync-platforms.js
+npm run build
 ```
+
+La publicación de un solo archivo integra el HTML; no requiere una carpeta `Assets` junto al ejecutable.

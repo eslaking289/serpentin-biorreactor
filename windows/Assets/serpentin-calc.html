@@ -383,6 +383,11 @@ body.iso .iso-plate,body.iso .side .panel{background:color-mix(in srgb,var(--ana
 #ini .ini-logo,#ini h1{color:#8dffb8}
 #ini .ini-start{background:#3fe083;color:#04140b}
 #ini input[type=text]{border-color:#1f5a38}
+/* Insets are supplied by Android in dp; max() prevents counting the same bars twice. */
+body.iso{--tb-inset-top:max(env(safe-area-inset-top,0px),var(--tb-safe-top,0px));--tb-inset-right:max(env(safe-area-inset-right,0px),var(--tb-safe-right,0px));--tb-inset-bottom:max(env(safe-area-inset-bottom,0px),var(--tb-safe-bottom,0px));--tb-inset-left:max(env(safe-area-inset-left,0px),var(--tb-safe-left,0px))}
+#ini.ini{padding:var(--tb-inset-top,env(safe-area-inset-top,0px)) var(--tb-inset-right,env(safe-area-inset-right,0px)) var(--tb-inset-bottom,env(safe-area-inset-bottom,0px)) var(--tb-inset-left,env(safe-area-inset-left,0px))}
+@media(max-width:700px){#ini .ini-wrap{min-height:calc(100% - 20px);margin:10px;padding:0;grid-template-columns:minmax(0,1fr);border-width:2px}#ini .ini-wrap>section{padding:clamp(14px,4svh,28px) 20px}#ini .ini-logo{width:42px;height:42px}#ini h1{margin:10px 0 4px;font-size:12px}#ini .ini-sub{max-width:30ch;margin:0 0 16px;font-size:11px;line-height:1.4}#ini .ini-hello{margin-bottom:8px}#ini .ini-row{gap:8px;margin-top:12px}#ini .ini-start,#ini .ini-ghost,#ini input[type=text]{min-height:44px}#ini .ini-dots{display:none}}
+@media(max-width:380px){#ini .ini-wrap{margin:6px;min-height:calc(100% - 12px)}#ini .ini-wrap>section{padding:12px 16px}#ini .ini-sub{margin-bottom:12px}}
 </style>
 <style id="panel-visibility-fix">.panel[hidden]{display:none!important}</style>
 <style id="side-rail-sections">
@@ -405,7 +410,58 @@ body.iso .panel[data-tab]:not([data-tab="calc"]):not([hidden]) .row{min-width:0}
 body.iso .panel[data-tab]:not([data-tab="calc"]):not([hidden]) .row .f{overflow-wrap:anywhere}
 body.iso .panel[data-tab]:not([data-tab="calc"]):not([hidden]) textarea{width:100%;max-width:100%}
 body:has(#ini:not([hidden])) .tabs{display:none!important}
-@media(max-width:700px){body.iso .app{padding:14px 12px calc(84px + env(safe-area-inset-bottom, 0px) + var(--tb-safe-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px) + var(--tb-safe-left, 0px))}body.iso .tabs{top:auto!important;right:env(safe-area-inset-right, 0px);bottom:calc(env(safe-area-inset-bottom, 0px) + var(--tb-safe-bottom, 0px));left:env(safe-area-inset-left, 0px);width:auto;height:64px;flex-direction:row;justify-content:space-around;gap:3px;border-right:0!important;border-top:1px solid var(--anatomy-lo)!important;padding:3px 4px!important}.panel[data-tab]:not([data-tab="calc"]):not([hidden]){inset:8px calc(8px + env(safe-area-inset-right, 0px)) calc(72px + env(safe-area-inset-bottom, 0px) + var(--tb-safe-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px))!important;padding:16px 14px 22px!important;border-radius:14px}}
+@media(max-width:700px){
+ html,body{width:100%;min-width:0;overflow-x:hidden;scroll-padding-bottom:110px}
+ body.iso .app{width:100%;max-width:none;margin:0;padding:calc(12px + var(--tb-inset-top,env(safe-area-inset-top,0px))) calc(12px + var(--tb-inset-right,env(safe-area-inset-right,0px))) calc(104px + var(--tb-inset-bottom,env(safe-area-inset-bottom,0px))) calc(12px + var(--tb-inset-left,env(safe-area-inset-left,0px)))}
+ body.iso .top{align-items:flex-start;gap:8px;padding:8px 2px 12px;margin-bottom:12px}
+ body.iso .top h1{font-size:clamp(14px,4vw,18px);letter-spacing:.13em;line-height:1.2}
+ body.iso .top p{font-size:10px;line-height:1.45;letter-spacing:.08em;max-width:31ch}
+ body.iso #btnTheme{min-height:42px;padding:7px 9px;font-size:10px;white-space:normal!important}
+ body.iso .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+ body.iso .stage{position:relative;top:auto;min-width:0}
+ body.iso .iso-plate.stagecard{padding:30px 8px 42px;border-radius:16px}
+ body.iso .iso-plate-corners{inset:10px 12px}
+ body.iso .iso-plate-corner[data-corner="hint"]{max-width:70%;text-align:right;font-size:10px}
+ body.iso #svg{width:100%;max-height:42vh;max-height:min(42svh,390px)}
+ body.iso .bar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+ body.iso .bar .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;min-width:0}
+ body.iso .bar .seg button{min-width:0;min-height:42px;padding:8px 4px;font-size:10px;letter-spacing:.02em;white-space:nowrap}
+ body.iso .bar>div:nth-child(2){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
+ body.iso .bar .btn{min-height:42px;padding:8px 6px;font-size:10px}
+ body.iso .iso-legend{margin-top:8px}
+ body.iso .iso-keys{display:flex;flex-wrap:wrap;gap:5px 10px}
+ body.iso .tshow{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin-top:8px;padding:10px 12px!important;border:1px solid var(--anatomy-lo)!important;border-radius:12px;background:color-mix(in srgb,var(--anatomy-card) 88%,transparent)!important}
+ body.iso .tshow label{grid-column:1/-1;font-size:11px}
+ body.iso .tshow input{grid-column:1;grid-row:2}
+ body.iso .tshow output{grid-column:2;grid-row:2;min-width:58px;font-size:11px}
+ body.iso .side{display:contents}
+ body.iso .tabs{position:fixed!important;top:auto!important;right:0;bottom:0;left:0;width:auto;height:calc(72px + var(--tb-inset-bottom,env(safe-area-inset-bottom,0px)));padding:6px 4px calc(6px + var(--tb-inset-bottom,env(safe-area-inset-bottom,0px)))!important;display:flex!important;flex-direction:row;align-items:center;justify-content:space-around;gap:2px;margin:0!important;border:0!important;border-top:1px solid color-mix(in srgb,var(--anatomy-lo) 75%,transparent)!important;background:color-mix(in srgb,var(--anatomy-page) 92%,transparent)!important;backdrop-filter:blur(18px);z-index:70;overflow:visible}
+ body.iso .tabs .tab{flex:1 1 0;width:auto;min-width:0;height:54px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 1px!important;margin:0;border:0!important;border-radius:12px!important;font-size:9px;line-height:1.1;letter-spacing:.05em;white-space:nowrap}
+ body.iso .tabs .tab svg{width:20px;height:20px}
+ body.iso .tabs .tab[aria-selected="true"]{box-shadow:inset 0 2px var(--acc)!important;background:color-mix(in srgb,var(--acc) 11%,transparent)!important}
+ body.iso .panel[data-tab]:not([hidden]){position:static!important;inset:auto!important;z-index:auto!important;display:block!important;overflow:visible!important;min-width:0;width:100%;margin:0 0 14px;padding:16px 14px 20px!important;border:1px solid color-mix(in srgb,var(--anatomy-lo) 82%,transparent)!important;border-top:2px solid color-mix(in srgb,var(--acc) 70%,var(--anatomy-lo))!important;border-radius:16px;background:color-mix(in srgb,var(--anatomy-page) 86%,transparent)!important;box-shadow:0 12px 32px rgba(0,0,0,.2),inset 0 1px color-mix(in srgb,var(--acc) 12%,transparent);backdrop-filter:blur(14px) saturate(120%)}
+ body.iso .panel[data-tab]:not([hidden])>*{max-width:none;margin-left:0;margin-right:0}
+ body.iso .panel[data-tab]:not([hidden]) .row{min-width:0;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+ body.iso .panel[data-tab]:not([hidden]) .row .k{min-width:0;overflow-wrap:anywhere}
+ body.iso .panel[data-tab]:not([hidden]) .row .v{max-width:44vw;font-variant-numeric:tabular-nums}
+ body.iso .panel[data-tab]:not([hidden]) .field{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+ body.iso .panel[data-tab]:not([hidden]) .inp{min-width:0}
+ body.iso .panel[data-tab]:not([hidden]) .inp input,body.iso .panel[data-tab]:not([hidden]) select{min-height:44px;font-size:16px}
+ body.iso .panel[data-tab="prob"] textarea{min-height:132px;padding:12px!important;font-size:16px}
+ body.iso .panel[data-tab="prob"] .vrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body.iso .panel[data-tab="prob"] .vrow button:first-child{grid-column:1/-1}
+ body.iso .panel[data-tab="prob"] #pOut,body.iso .panel[data-tab="ver"]{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+ body.iso .panel[data-tab="prob"] .vt,body.iso .panel[data-tab="ver"] .vt{min-width:540px}
+ body.iso .panel[data-tab="sens"] .chips{margin-right:-4px;padding-right:4px}
+ body.iso .panel[data-tab="sens"] svg{max-width:100%}
+ body.iso .panel[data-tab="calc"] .res{padding:12px}
+ body.iso .panel[data-tab="calc"] details{overflow-wrap:anywhere}
+ body.iso .panel[data-tab="par"] #btnReset{width:100%;min-height:44px;margin-top:8px}
+ body.iso :is(.btn,.chip,.tab,summary,input,select,textarea){touch-action:manipulation}
+ #toasts{right:10px;bottom:calc(82px + var(--tb-inset-bottom,env(safe-area-inset-bottom,0px)));left:10px;max-width:none}
+}
+@media(max-width:380px){body.iso .top p{max-width:23ch}body.iso .tabs .tab{font-size:8px}body.iso .tabs .tab svg{width:18px;height:18px}body.iso .panel[data-tab]:not([hidden]){padding:14px 11px 18px!important}}
+@media(max-width:700px) and (max-height:620px){body.iso #svg{max-height:32vh;max-height:min(32svh,280px)}body.iso .iso-plate.stagecard{padding-top:26px;padding-bottom:36px}}
 </style>
 </head>
 <body class="iso" data-theme="dark">
@@ -2807,6 +2863,3 @@ document.addEventListener("DOMContentLoaded",function(){
 });
 </script>
 </body></html>
-
-
-

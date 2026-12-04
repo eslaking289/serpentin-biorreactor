@@ -68,7 +68,19 @@ public partial class MainWindow : Window
         core.Settings.IsStatusBarEnabled = false;
         core.Settings.AreDevToolsEnabled = false;
 
-        string assetsDir = Path.Combine(AppContext.BaseDirectory, "Assets");
+        string assetsDir = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "ThermaBio",
+            "Assets");
+        Directory.CreateDirectory(assetsDir);
+        string htmlPath = Path.Combine(assetsDir, "serpentin-calc.html");
+        using (Stream html = typeof(MainWindow).Assembly.GetManifestResourceStream(
+                   "ThermaBio.Windows.Assets.serpentin-calc.html")
+               ?? throw new InvalidOperationException("No se encontró la interfaz SERPENTÍN-CALC integrada."))
+        using (FileStream output = File.Create(htmlPath))
+        {
+            await html.CopyToAsync(output);
+        }
         core.SetVirtualHostNameToFolderMapping(
             VirtualHost,
             assetsDir,

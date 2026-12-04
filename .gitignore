@@ -7,6 +7,9 @@ informe-thermabio.csv
 *.iml
 android/.gradle/
 android/local.properties
+android/.release-signing/
 android/**/build/
 android/captures/
+android/app/src/main/assets/biorreactor-v12.html
+windows/Assets/biorreactor-v12.html
 .cxx/

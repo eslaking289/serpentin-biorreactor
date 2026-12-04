@@ -2,29 +2,25 @@ plugins {
     id 'com.android.application'
 }
 
-def stableSigningPropertiesPath = System.getenv('THERMABIO_SIGNING_PROPERTIES_PATH')
-def stableSigningProperties = new Properties()
-def stableSigningPropertiesFile = stableSigningPropertiesPath ? new File(stableSigningPropertiesPath) : null
-if (stableSigningPropertiesFile != null && stableSigningPropertiesFile.isFile()) {
-    stableSigningPropertiesFile.withInputStream { stableSigningProperties.load(it) }
-}
-def hasStableSigning = stableSigningPropertiesFile != null && stableSigningPropertiesFile.isFile()
+def releaseKeystorePath = System.getenv('THERMABIO_RELEASE_KEYSTORE_PATH')
+def releaseStorePassword = System.getenv('THERMABIO_RELEASE_STORE_PASSWORD')
+def releaseKeyAlias = System.getenv('THERMABIO_RELEASE_KEY_ALIAS')
+def releaseKeyPassword = System.getenv('THERMABIO_RELEASE_KEY_PASSWORD')
+def hasReleaseSigning = [releaseKeystorePath, releaseStorePassword, releaseKeyAlias, releaseKeyPassword]
+        .every { it != null && !it.trim().isEmpty() }
 
 android {
     namespace 'com.thermabio.app'
     compileSdk 35
 
-    if (hasStableSigning) {
-        signingConfigs {
-            stable {
-                storeFile new File(stableSigningPropertiesFile.parentFile, stableSigningProperties.getProperty('storeFile'))
-                storePassword stableSigningProperties.getProperty('storePassword')
-                keyAlias stableSigningProperties.getProperty('keyAlias')
-                keyPassword stableSigningProperties.getProperty('keyPassword')
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                storeFile file(releaseKeystorePath)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
             }
-        }
-        buildTypes {
-            debug { signingConfig signingConfigs.stable }
         }
     }
 
@@ -32,8 +28,19 @@ android {
         applicationId 'com.thermabio.app'
         minSdk 23
         targetSdk 35
-        versionCode 40
-        versionName '2.2.0'
+        versionCode 41
+        versionName '2.3.0'
+    }
+
+    buildTypes {
+        release {
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled false
+            shrinkResources false
+            debuggable false
+        }
     }
 
     compileOptions {

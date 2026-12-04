@@ -12,7 +12,13 @@ const {
   uint8ArrayToBase64,
   buildPdfFromJpegPages,
 } = require('../lib/pdf-report.js');
-const { syncAllPlatforms, TARGETS, SOURCE_HTML } = require('../scripts/sync-platforms.js');
+const {
+  syncAllPlatforms,
+  TARGETS,
+  SOURCE_HTML,
+  SERPENTIN_TARGETS,
+  SERPENTIN_SOURCE_HTML,
+} = require('../scripts/sync-platforms.js');
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -52,7 +58,18 @@ test('all platform targets share identical synchronized v12 HTML', () => {
   }
 });
 
-test('Android, iOS, and Windows native shells reference biorreactor-v12.html and adaptive APIs', () => {
+test('Android and Windows bundle the same current SERPENTIN-CALC HTML source', () => {
+  syncAllPlatforms();
+  const source = fs.readFileSync(SERPENTIN_SOURCE_HTML, 'utf8');
+  for (const target of SERPENTIN_TARGETS) {
+    assert.equal(fs.readFileSync(target, 'utf8'), source, `Out of date: ${target}`);
+  }
+  assert.ok(source.includes('id="thermabio-native-bridge"'));
+  assert.ok(source.includes('--tb-inset-top'));
+  assert.ok(source.includes('SERPENTÍN-CALC'));
+});
+
+test('Native shells reference their bundled HTML and platform APIs', () => {
   const androidActivity = fs.readFileSync(
     path.join(ROOT, 'android/app/src/main/java/com/thermabio/app/MainActivity.java'),
     'utf8'
@@ -78,11 +95,12 @@ test('Android, iOS, and Windows native shells reference biorreactor-v12.html and
     'utf8'
   );
 
-  assert.ok(androidActivity.includes('file:///android_asset/biorreactor-v12.html'));
+  assert.ok(androidActivity.includes('file:///android_asset/serpentin-calc.html'));
   assert.ok(androidActivity.includes('setSafeInsets'));
   assert.ok(androidActivity.includes('PrintManager'));
   assert.ok(androidActivity.includes('savePdf'));
   assert.ok(androidManifest.includes('android:resizeableActivity="true"'));
+  assert.ok(androidManifest.includes('android:windowSoftInputMode="adjustResize"'));
   assert.ok(androidManifest.includes('orientation|screenSize|smallestScreenSize|screenLayout'));
 
   assert.ok(iosController.includes('biorreactor-v12'));
@@ -93,13 +111,14 @@ test('Android, iOS, and Windows native shells reference biorreactor-v12.html and
   assert.ok(iosPbxproj.includes('biorreactor-v12.html'));
   assert.ok(iosPbxproj.includes('TARGETED_DEVICE_FAMILY = "1,2"'));
 
-  assert.ok(windowsMain.includes('biorreactor-v12.html'));
+  assert.ok(windowsMain.includes('/serpentin-calc.html'));
   assert.ok(windowsMain.includes('SystemParameters.WorkArea'));
   assert.ok(windowsMain.includes('ShowPrintUI'));
   assert.ok(windowsMain.includes('savePdf'));
   assert.ok(windowsMain.includes('SaveFileDialog'));
   assert.ok(windowsCsproj.includes('Microsoft.Web.WebView2'));
-  assert.ok(windowsCsproj.includes('Assets\\biorreactor-v12.html'));
+  assert.ok(windowsCsproj.includes('EmbeddedResource Include="Assets\\serpentin-calc.html"'));
+  assert.ok(windowsMain.includes('ThermaBio.Windows.Assets.serpentin-calc.html'));
 });
 
 test('buildPdfFromJpegPages constructs a valid multi-page PDF 1.4 with xref offsets and DCTDecode streams', () => {
