@@ -66,6 +66,10 @@ test('Android and Windows bundle the same current SERPENTIN-CALC HTML source', (
   }
   assert.ok(source.includes('id="thermabio-native-bridge"'));
   assert.ok(source.includes('--tb-inset-top'));
+  assert.ok(source.includes('id="mobile-native-polish"'));
+  assert.ok(source.includes('--acc:#66efaa'));
+  assert.ok(source.includes('max-width:380px'));
+  assert.ok(source.includes('height:66px'));
   assert.ok(source.includes('SERPENTÍN-CALC'));
 });
 

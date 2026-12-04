@@ -68,17 +68,17 @@ jobs:
         run: gradle -p android :app:assembleRelease --no-daemon
 
       - name: Name installable APK
-        run: cp android/app/build/outputs/apk/release/app-release.apk android/app/build/outputs/apk/release/ThermaBio-Android-2.3.0.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk android/app/build/outputs/apk/release/ThermaBio-Android-2.4.0.apk
 
       - name: Verify APK signature
         run: |
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose android/app/build/outputs/apk/release/ThermaBio-Android-2.3.0.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose android/app/build/outputs/apk/release/ThermaBio-Android-2.4.0.apk
 
       - name: Save APK build artifact
         uses: actions/upload-artifact@v4
         with:
           name: ThermaBio-Android-APK
-          path: android/app/build/outputs/apk/release/ThermaBio-Android-2.3.0.apk
+          path: android/app/build/outputs/apk/release/ThermaBio-Android-2.4.0.apk
           if-no-files-found: error
           retention-days: 90
 
@@ -89,9 +89,9 @@ jobs:
           name: ThermaBio Android (Última compilación)
           tag_name: android-latest
           make_latest: false
-          files: android/app/build/outputs/apk/release/ThermaBio-Android-2.3.0.apk
+          files: android/app/build/outputs/apk/release/ThermaBio-Android-2.4.0.apk
           body: |
-            APK de lanzamiento de ThermaBio para Android (v2.3.0, interfaz SERPENTÍN-CALC sin conexión), firmada con una clave estable.
+            APK de lanzamiento de ThermaBio para Android (v2.4.0, interfaz SERPENTÍN-CALC sin conexión), firmada con una clave estable.
 
             Distribución directa desde GitHub. Play Protect puede mostrar advertencias en apps instaladas fuera de Google Play.
 
@@ -103,7 +103,7 @@ jobs:
           tag_name: ${{ github.ref_name }}
           prerelease: true
           generate_release_notes: true
-          files: android/app/build/outputs/apk/release/ThermaBio-Android-2.3.0.apk
+          files: android/app/build/outputs/apk/release/ThermaBio-Android-2.4.0.apk
           body: |
             APK Android nativa de ThermaBio. Funciona sin conexión y no solicita permiso de internet.
 

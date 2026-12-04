@@ -66,7 +66,7 @@ jobs:
           make_latest: false
           files: windows/dist/ThermaBio-Windows-x64.exe
           body: |
-            Ejecutable portátil autocontenido de ThermaBio para Windows 10/11 x64 (v2.3.0, interfaz SERPENTÍN-CALC sin conexión).
+            Ejecutable portátil autocontenido de ThermaBio para Windows 10/11 x64 (v2.4.0, interfaz SERPENTÍN-CALC sin conexión).
 
       - name: Publish tagged Windows EXE release
         if: startsWith(github.ref, 'refs/tags/win-v')
@@ -77,4 +77,4 @@ jobs:
           generate_release_notes: true
           files: windows/dist/ThermaBio-Windows-x64.exe
           body: |
-            Ejecutable nativo de ThermaBio para Windows 10/11 x64 (v2.3.0). Funciona sin conexión.
+            Ejecutable nativo de ThermaBio para Windows 10/11 x64 (v2.4.0). Funciona sin conexión.
