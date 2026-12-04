@@ -13,7 +13,7 @@ namespace ThermaBio.Windows;
 public partial class MainWindow : Window
 {
     private const string VirtualHost = "thermabio.local";
-    private const string StartUrl = $"https://{VirtualHost}/biorreactor-v12.html";
+    private const string StartUrl = $"https://{VirtualHost}/serpentin-calc.html";
     private const int DwmaUseImmersiveDarkMode = 20;
     private const int DwmaCaptionColor = 35;
 

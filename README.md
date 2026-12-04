@@ -104,7 +104,7 @@ También incluye un modelo editable desarrollado en OpenSCAD para explorar la ge
 
 | Plataforma | Versión / archivo | Descarga |
 |---|---|---|
-| Android | ThermaBio 2.1.1 | [Descargar APK](https://github.com/eslaking289/serpentin-biorreactor/releases/download/android-latest/ThermaBio-Android-2.1.1.apk) |
+| Android | ThermaBio 2.2.0 | [Descargar APK](https://github.com/eslaking289/serpentin-biorreactor/releases/download/android-latest/ThermaBio-Android-2.2.0.apk) |
 | Windows | Windows x64 | [Descargar ejecutable](https://github.com/eslaking289/serpentin-biorreactor/releases/download/windows-latest/ThermaBio-Windows-x64.exe) |
 
 **Otros recursos:**

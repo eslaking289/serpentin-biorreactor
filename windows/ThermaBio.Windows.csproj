@@ -8,7 +8,7 @@
     <AssemblyName>ThermaBio</AssemblyName>
     <RootNamespace>ThermaBio.Windows</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>2.1.0</Version>
+    <Version>2.2.0</Version>
     <Product>Biorreactor con serpentín helicoidal</Product>
     <Description>Diseño interactivo 3D y cálculo térmico-hidráulico de serpentín helicoidal para biorreactor de fermentación aeróbica.</Description>
   </PropertyGroup>
@@ -18,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Assets\biorreactor-v12.html">
+    <Content Include="Assets\serpentin-calc.html">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

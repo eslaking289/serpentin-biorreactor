@@ -32,7 +32,7 @@ import java.util.Locale;
 /** Runs the self-contained v12 bioreactor app natively on Android phones and tablets. */
 public final class MainActivity extends Activity {
     private static final String TAG = "ThermaBio";
-    private static final String APP_PAGE = "file:///android_asset/biorreactor-v12.html";
+    private static final String APP_PAGE = "file:///android_asset/serpentin-calc.html";
     private static final int DARK_BG = Color.rgb(5, 20, 13);
     private static final int LIGHT_BG = Color.rgb(230, 245, 236);
     private static final int REQ_SAVE_PDF = 4012;
@@ -118,7 +118,7 @@ public final class MainActivity extends Activity {
                 view.evaluateJavascript(
                         "document.readyState === 'complete' && "
                                 + "!!document.querySelector('.app') && "
-                                + "!!window.BiorreactorApp",
+                                + "(!!window.BiorreactorApp || typeof window.startBiorreactorApp === 'function')",
                         result -> {
                             if ("true".equals(result)) {
                                 Log.i(TAG, "WEBVIEW_READY");
