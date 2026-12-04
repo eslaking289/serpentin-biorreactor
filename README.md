@@ -5,6 +5,12 @@
 
 Integra cálculos de generación de calor metabólico, balances energéticos, transferencia de calor, comportamiento hidráulico y representación geométrica del equipo en una herramienta interactiva.
 
+## Abrir la aplicación HTML
+
+[**Abrir SERPENTÍN-CALC en Chrome**](https://github.com/eslaking289/serpentin-biorreactor/blob/main/public/assets/serpentin-calc.html)
+
+El enlace muestra el archivo en GitHub. Pulsa **Raw** para abrirlo o descargarlo; para usar todas las funciones interactivas, descarga el HTML y ábrelo con Chrome.
+
 El proyecto combina fundamentos de ingeniería bioquímica, fenómenos de transporte y desarrollo de software para facilitar el análisis de sistemas de enfriamiento bajo diferentes condiciones de operación.
 
 ---
